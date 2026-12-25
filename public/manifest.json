@@ -1,0 +1,41 @@
+{
+  "id": "/",
+  "name": "حرف ورقم - ألعاب وكتابة",
+  "short_name": "حرف ورقم",
+  "description": "تطبيق تفاعلي يعمل بدون إنترنت: نرد أرقام عشوائية من 1 إلى 6، سبورة كتابة أفقية، وحروف عربية عشوائية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0B1020",
+  "background_color": "#0B1020",
+  "categories": ["education", "games", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

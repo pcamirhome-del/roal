@@ -1,0 +1,6 @@
+{
+  "name": "حرف ورقم",
+  "description": "تطبيق ويب تقدمي تفاعلي يضم نرد أرقام عشوائية، سبورة كتابة أفقية، وعجلة حروف عربية عشوائية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

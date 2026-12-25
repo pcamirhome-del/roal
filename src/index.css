@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+@theme {
+  /* System-safe Arabic font stack: zero external network requests */
+  --font-display:
+    "SF Arabic", "Geeza Pro", "Segoe UI Arabic", "Tahoma", "Noto Sans Arabic",
+    "Cairo", system-ui, -apple-system, sans-serif;
+  --font-body:
+    "SF Arabic", "Segoe UI Arabic", "Tahoma", "Geeza Pro", "Noto Sans Arabic",
+    "Tajawal", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0b1020;
+    color: #f8fafc;
+    font-family: var(--font-body);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile 3D Button surface helpers */
+.btn-3d {
+  position: relative;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 150ms ease;
+  will-change: transform, box-shadow;
+}
+
+.btn-3d:active {
+  transform: translate3d(0, 7px, 0);
+}
+
+.btn-3d-emerald {
+  background: linear-gradient(155deg, #22d3ee 0%, #0ea5e9 52%, #0284c7 100%);
+  box-shadow:
+    0 9px 0 #075985,
+    0 18px 34px -8px rgba(14, 165, 233, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.42);
+}
+
+.btn-3d-emerald:hover {
+  filter: brightness(1.06);
+}
+
+.btn-3d-emerald:active {
+  box-shadow:
+    0 2px 0 #075985,
+    0 6px 14px -4px rgba(14, 165, 233, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-3d-amber {
+  background: linear-gradient(155deg, #fbbf24 0%, #f59e0b 52%, #ea580c 100%);
+  box-shadow:
+    0 9px 0 #9a3412,
+    0 18px 34px -8px rgba(245, 158, 11, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-3d-amber:hover {
+  filter: brightness(1.05);
+}
+
+.btn-3d-amber:active {
+  box-shadow:
+    0 2px 0 #9a3412,
+    0 6px 14px -4px rgba(245, 158, 11, 0.38),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-3d-violet {
+  background: linear-gradient(155deg, #a78bfa 0%, #7c3aed 52%, #6d28d9 100%);
+  box-shadow:
+    0 9px 0 #3b0764,
+    0 18px 34px -8px rgba(124, 58, 237, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-3d-violet:hover {
+  filter: brightness(1.06);
+}
+
+.btn-3d-violet:active {
+  box-shadow:
+    0 2px 0 #3b0764,
+    0 6px 14px -4px rgba(124, 58, 237, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn-gloss::before {
+  content: "";
+  position: absolute;
+  inset: 4px 6px auto 6px;
+  height: 44%;
+  border-radius: 20px 20px 60px 60px / 18px 18px 26px 26px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+/* Circular floating control button (X / Clear) */
+.control-btn {
+  min-width: 52px;
+  min-height: 52px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+  touch-action: manipulation;
+}
+
+.control-btn:active {
+  transform: scale(0.92);
+}
+
+/* Safe area fixed corner offsets */
+.safe-top-left {
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+}
+
+.safe-top-right {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+}
+
+.safe-bottom {
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+/* Perspective helpers for 3D shapes & dice */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Subtle dot-grid backdrop */
+.canvas-bg-pattern {
+  background-image: radial-gradient(
+    rgba(148, 163, 184, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* GPU-Accelerated Keyframe Animations (replaces JS animation library) */
+@keyframes swipeLeftHint {
+  0% {
+    transform: translate3d(10px, 0, 0);
+    opacity: 0.35;
+  }
+  45% {
+    transform: translate3d(-10px, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-16px, 0, 0);
+    opacity: 0.25;
+  }
+}
+
+@keyframes slowOrbit {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(0.97);
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg) scale(0.97);
+  }
+}
+
+@keyframes floatDie3d {
+  0%,
+  100% {
+    transform: translate3d(0, -6px, 0) rotateZ(-12deg) rotateY(-12deg);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotateZ(-5deg) rotateY(10deg);
+  }
+}
+
+@keyframes floatTile3d {
+  0%,
+  100% {
+    transform: translate3d(0, 8px, 0) rotateZ(8deg) rotateX(8deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotateZ(14deg) rotateX(-8deg);
+  }
+}
+
+@keyframes floatOrbA {
+  0%,
+  100% {
+    transform: translate3d(0, -5px, 0) rotate(45deg);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0) rotate(58deg);
+  }
+}
+
+@keyframes floatOrbB {
+  0%,
+  100% {
+    transform: translate3d(0, 6px, 0);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0);
+  }
+}
+
+@keyframes springUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes viewEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes numberPop {
+  0% {
+    opacity: 0.5;
+    transform: translate3d(0, 12px, 0) scale(0.7);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes rouletteSlide {
+  0% {
+    opacity: 0.28;
+    transform: translate3d(0, 48px, 0) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes letterPop {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.78);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.13);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-swipe-left {
+  animation: swipeLeftHint 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 18s linear infinite;
+}
+
+.animate-float-die {
+  animation: floatDie3d 3.6s ease-in-out infinite;
+}
+
+.animate-float-tile {
+  animation: floatTile3d 4s ease-in-out infinite;
+}
+
+.animate-float-orb-a {
+  animation: floatOrbA 2.9s ease-in-out infinite;
+}
+
+.animate-float-orb-b {
+  animation: floatOrbB 3.1s ease-in-out infinite;
+}
+
+.animate-spring-up {
+  animation: springUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-view-enter {
+  animation: viewEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out both;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-number-pop {
+  animation: numberPop 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-roulette-slide {
+  animation: rouletteSlide 75ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-letter-pop {
+  animation: letterPop 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-swipe-left,
+  .animate-slow-orbit,
+  .animate-float-die,
+  .animate-float-tile,
+  .animate-float-orb-a,
+  .animate-float-orb-b,
+  .animate-spring-up,
+  .animate-view-enter,
+  .animate-fade-in,
+  .animate-sheet-up,
+  .animate-number-pop,
+  .animate-roulette-slide,
+  .animate-letter-pop {
+    animation: none;
+  }
+  .btn-3d {
+    transition: none;
+  }
+}
